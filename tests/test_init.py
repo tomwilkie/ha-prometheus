@@ -29,7 +29,6 @@ from homeassistant.components import (
     lock,
     number,
     person,
-    prometheus,
     sensor,
     switch,
     update,
@@ -106,7 +105,9 @@ from homeassistant.helpers import (
 from homeassistant.setup import async_setup_component
 from homeassistant.util import dt as dt_util
 
-PROMETHEUS_PATH = "homeassistant.components.prometheus"
+from custom_components import prometheus
+
+PROMETHEUS_PATH = "custom_components.prometheus"
 
 
 class EntityMetric:

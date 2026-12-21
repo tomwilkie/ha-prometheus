@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: "0.13.15"
+          activate-environment: true
+      - name: Install ruff
+        # Use the ruff pinned in requirements_test.txt, so there is one version to update.
+        run: uv pip install "$(grep -E '^ruff==' requirements_test.txt)"
+      - run: ruff check .
+      - run: ruff format --check .
+
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # Codecov uploads with OIDC, so no token is stored.
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: "0.13.15"
+          # renovate: datasource=python-version depName=python
+          python-version: "3.14.11"
+          activate-environment: true
+      - run: uv pip install -r requirements_test.txt
+      # pyproject.toml makes pytest measure coverage, write coverage.xml and fail below the floor.
+      - run: pytest
+      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5  # v7.1.1
+        with:
+          use_oidc: true
+          files: coverage.xml
+          # The floor in pyproject.toml is the gate, and Codecov may not be set up yet.
+          fail_ci_if_error: false

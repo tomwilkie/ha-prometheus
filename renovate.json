@@ -1,0 +1,80 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    "group:allNonMajor",
+    ":semanticCommits"
+  ],
+  "minimumReleaseAge": "3 days",
+  "schedule": [
+    "* * * * 1,3,5"
+  ],
+  "lockFileMaintenance": {
+    "enabled": true
+  },
+  "customManagers": [
+    {
+      "description": "Values in workflows marked with a renovate comment, such as the Python version",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)\\.github/workflows/[^/]+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n\\s+[\\w-]+: \"?(?<currentValue>[^\"\\s]+)\"?"
+      ]
+    },
+    {
+      "description": "PyPI requirements in the integration manifest, which Home Assistant installs. requirements_test.txt pins the same versions",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)custom_components/[^/]+/manifest\\.json$/"
+      ],
+      "matchStrings": [
+        "\"(?<depName>[A-Za-z0-9._-]+)==(?<currentValue>[^\"]+)\""
+      ],
+      "datasourceTemplate": "pypi"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "uv can only install a Python release once a uv release embeds it, usually a few days after python.org publishes it. Wait long enough for that uv release to clear its own cooldown, so both arrive in the same pull request",
+      "matchDepNames": [
+        "python"
+      ],
+      "minimumReleaseAge": "10 days"
+    },
+    {
+      "description": "Home Assistant decides the Python version. Move to a new minor version by hand when Home Assistant does",
+      "matchDepNames": [
+        "python"
+      ],
+      "allowedVersions": "<3.15"
+    },
+    {
+      "description": "Runtime dependencies: what Home Assistant installs from manifest.json, and the same pins in requirements_test.txt. Typed fix, so that merging one makes release-please release. Add any new manifest requirement here",
+      "matchDepNames": [
+        "prometheus-client"
+      ],
+      "semanticCommitType": "fix"
+    },
+    {
+      "description": "Batch runtime minor and patch updates in their own group, apart from the chore group, so a release is never hidden in it. Majors still arrive on their own",
+      "matchDepNames": [
+        "prometheus-client"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "runtime dependencies"
+    },
+    {
+      "description": "pytest-homeassistant is the Home Assistant release the tests run against, and hacs.json and the code track the same release. Move it by hand when the code is synced from core",
+      "matchDepNames": [
+        "pytest-homeassistant"
+      ],
+      "enabled": false
+    }
+  ]
+}

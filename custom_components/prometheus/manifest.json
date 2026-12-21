@@ -1,12 +1,20 @@
 {
   "domain": "prometheus",
   "name": "Prometheus",
-  "categories": ["computers_network.monitoring"],
-  "codeowners": ["@knyar"],
-  "dependencies": ["http"],
-  "documentation": "https://www.home-assistant.io/integrations/prometheus",
+  "codeowners": [
+    "@tomwilkie"
+  ],
+  "dependencies": [
+    "http"
+  ],
+  "documentation": "https://github.com/tomwilkie/ha-prometheus",
   "iot_class": "assumed_state",
-  "loggers": ["prometheus_client"],
-  "quality_scale": "legacy",
-  "requirements": ["prometheus-client==0.21.0"]
+  "issue_tracker": "https://github.com/tomwilkie/ha-prometheus/issues",
+  "loggers": [
+    "prometheus_client"
+  ],
+  "requirements": [
+    "prometheus-client==0.21.0"
+  ],
+  "version": "0.0.0"
 }

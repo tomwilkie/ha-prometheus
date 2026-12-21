@@ -1,0 +1,31 @@
+# Ignore everything by default, then allow the project's own files.
+*
+!*/
+!.gitignore
+!.github/**
+!custom_components/**
+!tests/**
+!CLAUDE.md
+!README.md
+!LICENSE
+!hacs.json
+!pyproject.toml
+!renovate.json
+!requirements_test.txt
+!CHANGELOG.md
+!release-please-config.json
+!.release-please-manifest.json
+
+# Never commit these, even inside allowed directories.
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.log
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/

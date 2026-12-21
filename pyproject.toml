@@ -1,0 +1,38 @@
+[tool.ruff]
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "RUF", "SIM", "UP"]
+# The code comes from Home Assistant core, and upstream changes merge cleanly only while it stays
+# as core wrote it. Core's own ruff config leaves these out: ruff format owns line length, and
+# core keeps nested ifs and its type parameter names.
+ignore = ["E501", "SIM102", "UP049"]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+force-sort-within-sections = true
+known-first-party = ["custom_components"]
+known-third-party = ["prometheus_client", "probatio", "pytest_homeassistant"]
+section-order = ["future", "standard-library", "third-party", "homeassistant", "first-party", "local-folder"]
+
+[tool.ruff.lint.isort.sections]
+homeassistant = ["homeassistant"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+# The repo root goes on sys.path, so Home Assistant's loader finds custom_components/.
+pythonpath = ["."]
+addopts = "--cov --cov-report=term-missing --cov-report=xml"
+
+[tool.coverage.run]
+branch = true
+# All of the repo's own code. The repo has no scripts, and tests/ is left out because it is the
+# test code, not the code under test.
+source = ["custom_components"]
+
+[tool.coverage.report]
+# The ratchet: the measured figure (93.22%) rounded down. Raise it when coverage rises.
+fail_under = 93
+precision = 2
