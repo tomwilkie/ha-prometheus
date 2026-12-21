@@ -4,7 +4,15 @@
 
 A fork of Home Assistant's built-in [Prometheus integration](https://www.home-assistant.io/integrations/prometheus/),
 packaged as a custom integration, to carry changes before core releases them. It keeps the
-built-in integration's git history, configuration and metrics.
+built-in integration's git history, configuration and metrics, and adds the following metrics:
+
+| Metric | Labels | Value |
+|---|---|---|
+| `homeassistant_input_select_state` | `state`, one series per option | `1` for the selected option, `0` for the others |
+| `homeassistant_select_state` | `state`, one series per option | `1` for the selected option, `0` for the others |
+
+These follow the built-in integration's rule for enums, the same shape as
+`homeassistant_alarm_control_panel_state`.
 
 ## Install
 
