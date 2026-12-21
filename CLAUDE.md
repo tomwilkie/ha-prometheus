@@ -89,9 +89,11 @@ its updates `chore(deps)`.
 
 # Dependencies
 
-- `prometheus-client` is a dependency of Home Assistant itself, so the manifest asks for a minimum
-  version rather than a pin, as hassfest requires, and Home Assistant's own pin decides the
-  installed version. Keep the minimum at core's pin for the release the code tracks.
+- `prometheus-client` is pinned in Home Assistant's package constraints, so the manifest asks for a
+  minimum version rather than a pin, as hassfest requires, and Home Assistant's pin decides the
+  installed version. `requirements_test.txt` pins the same version, because the
+  `pytest-homeassistant` package doesn't install it. Keep both at core's pin for the release the
+  code tracks.
 
 # Git workflow
 
