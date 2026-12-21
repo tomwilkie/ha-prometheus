@@ -23,17 +23,6 @@
       "matchStrings": [
         "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n\\s+[\\w-]+: \"?(?<currentValue>[^\"\\s]+)\"?"
       ]
-    },
-    {
-      "description": "PyPI requirements in the integration manifest, which Home Assistant installs. requirements_test.txt pins the same versions",
-      "customType": "regex",
-      "managerFilePatterns": [
-        "/(^|/)custom_components/[^/]+/manifest\\.json$/"
-      ],
-      "matchStrings": [
-        "\"(?<depName>[A-Za-z0-9._-]+)==(?<currentValue>[^\"]+)\""
-      ],
-      "datasourceTemplate": "pypi"
     }
   ],
   "packageRules": [
@@ -50,24 +39,6 @@
         "python"
       ],
       "allowedVersions": "<3.15"
-    },
-    {
-      "description": "Runtime dependencies: what Home Assistant installs from manifest.json, and the same pins in requirements_test.txt. Typed fix, so that merging one makes release-please release. Add any new manifest requirement here",
-      "matchDepNames": [
-        "prometheus-client"
-      ],
-      "semanticCommitType": "fix"
-    },
-    {
-      "description": "Batch runtime minor and patch updates in their own group, apart from the chore group, so a release is never hidden in it. Majors still arrive on their own",
-      "matchDepNames": [
-        "prometheus-client"
-      ],
-      "matchUpdateTypes": [
-        "minor",
-        "patch"
-      ],
-      "groupName": "runtime dependencies"
     },
     {
       "description": "pytest-homeassistant is the Home Assistant release the tests run against, and hacs.json and the code track the same release. Move it by hand when the code is synced from core",

@@ -12,6 +12,7 @@ documentation and lists what the fork adds.
 | `custom_components/prometheus/__init__.py` | The integration, as core wrote it, plus the fork's changes |
 | `custom_components/prometheus/manifest.json` | The custom integration's manifest, including the release version |
 | `custom_components/prometheus/README.md` | Core's metric naming guidelines, which the fork follows |
+| `custom_components/prometheus/brand/` | The icon and logo from `home-assistant/brands`, which HACS and hassfest look for in a custom integration |
 | `tests/test_init.py` | Core's tests, pointed at `custom_components.prometheus`, plus tests of the fork's changes |
 | `hacs.json` | HACS metadata, including the minimum Home Assistant version |
 | `.github/workflows/` | `ci.yml` (ruff and pytest), `validate.yml` (hassfest and the HACS action), `pr-title.yml` (Conventional Commit titles), `release.yml` (release-please) |
@@ -83,8 +84,16 @@ HACS offers users the GitHub releases, and release-please makes them. Don't bump
    itself once its checks pass.
 3. On that merge, `release.yml` tags `v<version>` and publishes the GitHub release.
 
-Titles typed `chore`, `ci`, `docs`, `test`, `build` or `refactor` don't release. Renovate types
-`prometheus-client` updates `fix(deps)` and everything else `chore(deps)`.
+Titles typed `chore`, `ci`, `docs`, `test`, `build` or `refactor` don't release, and Renovate types
+its updates `chore(deps)`.
+
+# Dependencies
+
+- `prometheus-client` is pinned in Home Assistant's package constraints, so the manifest asks for a
+  minimum version rather than a pin, as hassfest requires, and Home Assistant's pin decides the
+  installed version. `requirements_test.txt` pins the same version, because the
+  `pytest-homeassistant` package doesn't install it. Keep both at core's pin for the release the
+  code tracks.
 
 # Git workflow
 
